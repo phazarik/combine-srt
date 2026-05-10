@@ -8,14 +8,17 @@ python3 combineSrt.py --subs [FILE_1] [FILE_2] ... [OPTIONS]
 ```
 - `--subs`: List of subtitle files to process. Supports wildcards (e.g., `*.srt`).
 - `--ref`: Specify the index of the file to use as the master timing reference (`0` or `1` or whatever).
-- `--order` Specify the top-to-bottom display order of the text ( `--order 0 1` will put the first subtitle at 0-th position and so on). Defaults to input order.
+- `--order` Specify the top-to-bottom display order of the text ( `--order 0 1` will put the zero-th subtitle at the top position and so on). Defaults to input order.
 - `--output` The name of the final combined `.srt` file. Default is `combined.srt`
 - `--tolerance`: Maximum time difference (in seconds) to consider subtitles as overlapping. Default is 5 seconds.
 
 ### Example
 ```bash
 python3 combineSrt.py \
-  --subs examples/The.Wandering.Earth.2019.720p.BluRay.x264.999MB-Pahe.in_*.srt \
+  --subs examples/Crouching.Tiger.Hidden.Dragon.2000.1080p.UHD.BluRay.x265.HDR.DD5.1-Pahe.in*.srt \
   --order 0 1 \
-  --output The.Wandering.Earth.2019.720p.BluRay.x264.999MB-Pahe.in_combined.srt
+  --ref 1 \
+  --output Crouching.Tiger.Hidden.Dragon.2000.1080p.UHD.BluRay.x265.HDR.DD5.1-Pahe.in_combined.srt
 ```
+
+![Screenshot](examples/screenshot.png)
